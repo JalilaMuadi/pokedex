@@ -8,14 +8,12 @@ export async function commandInspect(state: State, ...args: string[]): Promise<v
 
   const name = args.join("-").toLowerCase();
 
-  // تحقق إذا المستخدم صاد البوكيمون
   const pokemon = state.pokedex[name];
   if (!pokemon) {
     console.log("You have not caught that Pokemon");
     return;
   }
 
-  // اطبع المعلومات الأساسية
   console.log(`Name: ${pokemon.name}`);
   console.log(`Height: ${pokemon.height}`);
   console.log(`Weight: ${pokemon.weight}`);
