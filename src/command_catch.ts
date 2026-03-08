@@ -10,10 +10,8 @@ export async function commandCatch(state: State, ...args: string[]): Promise<voi
   console.log(`Throwing a Pokeball at ${name}...`);
 
   try {
-    // جلب معلومات البوكيمون من API
-    const data = await state.pokeapi.fetchPokemon(name); // لازم نضيف fetchPokemon في PokeAPI
+    const data = await state.pokeapi.fetchPokemon(name);
 
-    // حساب فرصة الاصطياد: كلما base_experience أكبر، أصعب الاصطياد
     const catchRate = Math.max(0.1, 1 - data.base_experience / 500); 
     const caught = Math.random() < catchRate;
 
